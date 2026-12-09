@@ -34,3 +34,9 @@ docker compose down
 Los modelos permanecen guardados en el volumen Docker `ollama` después de
 detener el servicio. Para eliminarlos junto con el volumen, ejecuta
 `docker compose down -v`.
+
+## Información útil
+
+- [Deploying Ollama with Docker Compose: A Simple Guide to Local LLMs](https://medium.com/@prasanta.mohanty/deploying-ollama-with-docker-compose-a-simple-guide-to-local-llms-610db2991581)
+- [ollama-docker](https://github.com/mythrantic/ollama-docker)
+- [Ollama](https://ollama.com/)
