@@ -1,17 +1,16 @@
-version: '3.8'
-
 services:
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
     ports: ["11434:11434"]
     volumes:
-      - ./model_files:/model_files  # Mount the directory with the trained mode
-    pull_policy: always
-    tty: true
-    restart: unless-stopped
-    entrypoint: ["/bin/sh", "/model_files/run_ollama.sh"] # Loading the finetuned Mistral with the GGUF file
-
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:11434/api/tags || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     # Uncomment below to run on GPU support
     # deploy:
     #   resources:
@@ -35,5 +34,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  ollama: {}
+  ollama_data: {}
   ollama-webui: {}
